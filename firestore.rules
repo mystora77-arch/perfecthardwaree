@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow ONLY the single signed-in Jaiswal Hardware shop account.
+    // Replace YOUR_SHOP_EMAIL@gmail.com with the exact email you create in Firebase Authentication.
+    match /shops/{shopId} {
+      allow read, write: if request.auth != null
+                         && request.auth.token.email == "YOUR_SHOP_EMAIL@gmail.com";
+    }
+    // Block everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
